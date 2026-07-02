@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import DoctorCard from "@/components/doctors/DoctorCard";
 import DoctorFilters from "@/components/doctors/DoctorFilters";
@@ -8,7 +8,7 @@ import { getAllDoctors } from "@/lib/api/doctors";
 
 const PAGE_SIZE = 8;
 
-export default function FindDoctorsPage() {
+function FindDoctorsContent() {
   const searchParams = useSearchParams();
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -21,7 +21,6 @@ export default function FindDoctorsPage() {
     sort: "fee-asc",
   });
 
-  // Sync URL ?search= and ?specialization= into filters on mount
   useEffect(() => {
     const urlSearch = searchParams.get("search") || "";
     const urlSpec = searchParams.get("specialization") || "All Specializations";
@@ -45,13 +44,11 @@ export default function FindDoctorsPage() {
       .finally(() => setLoading(false));
   }, [filters, page]);
 
-  // reset to page 1 whenever filters change
   useEffect(() => {
     setPage(1);
   }, [filters.search, filters.specialization, filters.sort]);
 
   const paginatedDoctors = doctors;
-
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-10">
@@ -125,5 +122,15 @@ export default function FindDoctorsPage() {
         );
       })()}
     </div>
+  );
+}
+
+export default function FindDoctorsPage() {
+  return (
+    <Suspense
+      fallback={<p className="text-center text-gray-500 py-10">Loading doctors...</p>}
+    >
+      <FindDoctorsContent />
+    </Suspense>
   );
 }

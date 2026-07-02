@@ -5,24 +5,24 @@ import { motion } from "framer-motion";
 import { getPlatformStats } from "@/lib/api/home";
 
 function CountUp({ target, duration = 2000 }) {
+  const safeTarget = Number.isFinite(target) ? target : 0;
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    if (!target) return;
     const steps = 60;
-    const increment = target / steps;
+    const increment = safeTarget / steps;
     let current = 0;
     const timer = setInterval(() => {
       current += increment;
-      if (current >= target) {
-        setCount(target);
+      if (current >= safeTarget) {
+        setCount(safeTarget);
         clearInterval(timer);
       } else {
         setCount(Math.floor(current));
       }
     }, duration / steps);
     return () => clearInterval(timer);
-  }, [target, duration]);
+  }, [safeTarget, duration]);
 
   return <span>{count.toLocaleString()}</span>;
 }
@@ -32,17 +32,18 @@ export default function PlatformStats() {
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    getPlatformStats().then(setStats);
+    getPlatformStats()
+      .then((data) => setStats(data || null))
+      .catch(() => setStats({ doctors: 0, patients: 0, appointments: 0, reviews: 0 }));
   }, []);
 
-  const statItems = stats
-    ? [
-        { label: "Verified Doctors", value: stats.totalDoctors, suffix: "+" },
-        { label: "Happy Patients", value: stats.totalPatients, suffix: "+" },
-        { label: "Appointments", value: stats.totalAppointments, suffix: "+" },
-        { label: "Reviews", value: stats.totalReviews, suffix: "+" },
-      ]
-    : [];
+  const safeStats = stats || { doctors: 0, patients: 0, appointments: 0, reviews: 0 };
+  const statItems = [
+    { label: "Verified Doctors", value: safeStats.doctors, suffix: "+" },
+    { label: "Happy Patients", value: safeStats.patients, suffix: "+" },
+    { label: "Appointments", value: safeStats.appointments, suffix: "+" },
+    { label: "Reviews", value: safeStats.reviews, suffix: "+" },
+  ];
 
   return (
     <section className="bg-blue-950 max-w-7xl mx-auto rounded-3xl p-10 my-20 py-16">

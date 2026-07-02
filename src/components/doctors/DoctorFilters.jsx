@@ -9,6 +9,8 @@ const SPECIALIZATIONS = [
   "Orthopedics",
   "Pediatrics",
   "Dermatology",
+   "Medicine",
+  "Psychiatry",
 ];
 
 const SORT_OPTIONS = [
