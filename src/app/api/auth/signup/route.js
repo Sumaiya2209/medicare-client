@@ -14,8 +14,10 @@ export async function POST(request) {
       );
     }
 
-    // First, call the auth signup via the standard endpoint
-    const signupResponse = await fetch("http://localhost:3000/api/auth/sign-up/email", {
+    // First, call the auth signup via the Better Auth endpoint
+    // Use relative URL since this is server-side and on same origin
+    const baseUrl = process.env.BETTER_AUTH_URL || "http://localhost:3000";
+    const signupResponse = await fetch(`${baseUrl}/api/auth/sign-up/email`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

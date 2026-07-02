@@ -1,5 +1,4 @@
-const baseUrl =process.env.NEXT_PUBLIC_AUTH_URL;
-console.log("BASE URL =", baseUrl);
+const baseUrl = "";
 
 
 export const getAllDoctors = async ({

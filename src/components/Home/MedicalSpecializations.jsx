@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Card, Button } from "@heroui/react";
 import { Icon } from "@gravity-ui/uikit";
 import {
@@ -124,6 +125,8 @@ export default function MedicalSpecializations() {
                 </span>
 
                 <Button
+                  as={Link}
+                  href={`/auth/finddoctors?specialization=${encodeURIComponent(item.title)}`}
                   color="primary"
                   variant="flat"
                   radius="full"

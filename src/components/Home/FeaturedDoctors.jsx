@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import getSafeImageSrc from "@/lib/utils/images";
 import { getFeaturedDoctors } from "@/lib/api/home";
 import { IconClockHour4 } from "@tabler/icons-react";
 
@@ -65,12 +66,12 @@ export default function FeaturedDoctors() {
                 viewport={{ once: true }}
               >
                 <Link
-                  href={`/find-doctors/${doctor._id}`}
+                  href={`/auth/finddoctors/${doctor._id}`}
                   className="block overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-lg transition-shadow"
                 >
                   <div className="relative h-65 lg:h-44 w-full">
                     <Image
-                      src={doctor.profileImage || "/placeholder-doctor.jpg"}
+                      src={getSafeImageSrc(doctor.profileImage) || "/placeholder-doctor.jpg"}
                       alt={doctor.doctorName}
                       fill
                       className="object-cover"
@@ -102,7 +103,7 @@ export default function FeaturedDoctors() {
 
       <div className="text-center mt-8">
         <Link
-          href="/find-doctors"
+          href="/auth/finddoctors"
           className="inline-block bg-blue-950 text-white px-6 py-3 rounded-xl font-medium hover:bg-emerald-800 transition-colors"
         >
           View All Doctors →

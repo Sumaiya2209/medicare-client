@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
+import getSafeImageSrc from "@/lib/utils/images";
 import { getDoctorById } from "@/lib/api/doctors";
 import BookingForm from "@/components/doctors/BookingForm";
 
@@ -29,7 +30,7 @@ export default function DoctorDetailsPage() {
       <div>
         <div className="relative h-72 w-full rounded-xl overflow-hidden">
           <Image
-            src={doctor.profileImage || "/placeholder-doctor.jpg"}
+            src={getSafeImageSrc(doctor.profileImage) || "/placeholder-doctor.jpg"}
             alt={doctor.doctorName}
             fill
             className="object-cover"

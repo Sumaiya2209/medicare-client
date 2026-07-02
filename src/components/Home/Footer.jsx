@@ -20,7 +20,7 @@ import {
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Find Doctors", href: "/doctors" },
+  { label: "Find Doctors", href: "/auth/finddoctors" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -141,10 +141,10 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} MediCare Connect. All rights reserved.</p>
 
           <div className="flex gap-6 mt-3 md:mt-0">
-            <Link href="/privacy" className="hover:text-white">
+            <Link href="/contact" className="hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white">
+            <Link href="/contact" className="hover:text-white">
               Terms of Service
             </Link>
           </div>

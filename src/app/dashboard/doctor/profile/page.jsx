@@ -5,6 +5,7 @@ import { authClient } from "@/lib/auth-client";
 import { getDoctorByUserId, updateDoctorProfile } from "@/lib/api/doctors";
 import toast from "react-hot-toast";
 import Image from "next/image";
+import getSafeImageSrc from "@/lib/utils/images";
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
@@ -93,7 +94,7 @@ export default function DoctorProfilePage() {
       <div className="flex items-center gap-4 bg-white border rounded-2xl p-5 mb-6 shadow-sm">
         <div className="relative h-16 w-16 rounded-full overflow-hidden">
           <Image
-            src={doctor.profileImage || "/placeholder-doctor.jpg"}
+            src={getSafeImageSrc(doctor.profileImage) || "/placeholder-doctor.jpg"}
             alt={doctor.doctorName}
             fill
             className="object-cover"

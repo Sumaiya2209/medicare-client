@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import DoctorCard from "@/components/doctors/DoctorCard";
 import DoctorFilters from "@/components/doctors/DoctorFilters";
 import { getAllDoctors } from "@/lib/api/doctors";
@@ -8,6 +9,7 @@ import { getAllDoctors } from "@/lib/api/doctors";
 const PAGE_SIZE = 8;
 
 export default function FindDoctorsPage() {
+  const searchParams = useSearchParams();
   const [doctors, setDoctors] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -19,57 +21,36 @@ export default function FindDoctorsPage() {
     sort: "fee-asc",
   });
 
+  // Sync URL ?search= and ?specialization= into filters on mount
   useEffect(() => {
-    getAllDoctors()
+    const urlSearch = searchParams.get("search") || "";
+    const urlSpec = searchParams.get("specialization") || "All Specializations";
+    setFilters((prev) => {
+      if (prev.search === urlSearch && prev.specialization === urlSpec) return prev;
+      return { ...prev, search: urlSearch, specialization: urlSpec };
+    });
+  }, [searchParams]);
+
+  useEffect(() => {
+    setLoading(true);
+    getAllDoctors({
+      search: filters.search,
+      specialization: filters.specialization,
+      sort: filters.sort,
+      page,
+      limit: PAGE_SIZE,
+    })
       .then((data) => setDoctors(data.doctors || []))
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [filters, page]);
 
   // reset to page 1 whenever filters change
   useEffect(() => {
     setPage(1);
-  }, [filters]);
+  }, [filters.search, filters.specialization, filters.sort]);
 
-  const filteredDoctors = useMemo(() => {
-    let result = [...doctors];
-
-    if (filters.search.trim()) {
-      const q = filters.search.toLowerCase();
-      result = result.filter((d) => d.name?.toLowerCase().includes(q));
-    }
-
-    if (filters.specialization !== "All Specializations") {
-      result = result.filter(
-        (d) =>
-          d.specialization?.toLowerCase() ===
-          filters.specialization.toLowerCase()
-      );
-    }
-
-    switch (filters.sort) {
-      case "fee-asc":
-        result.sort((a, b) => a.consultationFee - b.consultationFee);
-        break;
-      case "fee-desc":
-        result.sort((a, b) => b.consultationFee - a.consultationFee);
-        break;
-      case "rating-desc":
-        result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
-        break;
-      case "experience-desc":
-        result.sort((a, b) => b.experience - a.experience);
-        break;
-    }
-
-    return result;
-  }, [doctors, filters]);
-
-  const totalPages = Math.ceil(filteredDoctors.length / PAGE_SIZE);
-  const paginatedDoctors = filteredDoctors.slice(
-    (page - 1) * PAGE_SIZE,
-    page * PAGE_SIZE
-  );
+  const paginatedDoctors = doctors;
 
 
   return (
@@ -121,22 +102,28 @@ export default function FindDoctorsPage() {
         )}
       </div>
 
-      {totalPages > 1 && (
-        <div className="mt-10 flex justify-center gap-2">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPage(p)}
-              className={`h-9 w-9 rounded-lg text-sm font-medium ${page === p
-                  ? "bg-gray-900 text-white"
-                  : "border border-gray-300 text-gray-600 hover:bg-gray-50"
+      {(() => {
+        const total = (doctors && doctors.length) || 0;
+        const tp = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (tp <= 1) return null;
+        return (
+          <div className="mt-10 flex justify-center gap-2">
+            {Array.from({ length: tp }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                onClick={() => setPage(p)}
+                className={`h-9 w-9 rounded-lg text-sm font-medium ${
+                  page === p
+                    ? "bg-gray-900 text-white"
+                    : "border border-gray-300 text-gray-600 hover:bg-gray-50"
                 }`}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
-      )}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+        );
+      })()}
     </div>
   );
 }

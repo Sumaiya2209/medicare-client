@@ -1,4 +1,4 @@
-const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+const baseUrl = "";
 
 export const getFeaturedDoctors = async () => {
   const res = await fetch(`${baseUrl}/api/home/featured-doctors`);

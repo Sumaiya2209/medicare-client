@@ -1,7 +1,5 @@
-const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
-
 const adminFetch = (url, options = {}) =>
-  fetch(`${baseUrl}${url}`, { credentials: "include", ...options });
+  fetch(url, { credentials: "include", ...options });
 
 // Users
 export const getAllUsers = async () => {

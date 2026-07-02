@@ -1,7 +1,13 @@
-const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+/**
+ * Appointment API Helper
+ * 
+ * All URLs are relative to the frontend domain.
+ * Frontend has Next.js API routes at /api/appointments/* that proxy to the backend.
+ * This ensures cookies are sent with same-origin requests.
+ */
 
 export const bookAppointment = async (appointmentData) => {
-  const response = await fetch(`${baseUrl}/api/appointments`, {
+  const response = await fetch(`/api/appointments`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     credentials: "include",
@@ -16,11 +22,10 @@ export const bookAppointment = async (appointmentData) => {
   return response.json();
 };
 
-
 export const getPatientAppointments = async (patientId) => {
   const response = await fetch(
-    `${baseUrl}/api/appointments/patient/${patientId}`
-    , {
+    `/api/appointments/patient/${patientId}`,
+    {
       credentials: "include",
     }
   );
@@ -39,7 +44,7 @@ export const getPatientAppointments = async (patientId) => {
 
 export const getDoctorAppointments = async (doctorId) => {
   const res = await fetch(
-    `${baseUrl}/api/appointments/doctor/${doctorId}`,
+    `/api/appointments/doctor/${doctorId}`,
     { credentials: "include" }
   );
   if (!res.ok) throw new Error("Failed to fetch doctor appointments");
@@ -48,7 +53,7 @@ export const getDoctorAppointments = async (doctorId) => {
 
 export const updateAppointmentStatus = async (appointmentId, status) => {
   const res = await fetch(
-    `${baseUrl}/api/appointments/${appointmentId}/status`,
+    `/api/appointments/${appointmentId}/status`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -62,7 +67,7 @@ export const updateAppointmentStatus = async (appointmentId, status) => {
 
 export const cancelAppointment = async (appointmentId) => {
   const res = await fetch(
-    `${baseUrl}/api/appointments/${appointmentId}/cancel`,
+    `/api/appointments/${appointmentId}/cancel`,
     {
       method: "PATCH",
       credentials: "include",
@@ -74,7 +79,7 @@ export const cancelAppointment = async (appointmentId) => {
 
 export const rescheduleAppointment = async (appointmentId, appointmentDate, appointmentTime) => {
   const res = await fetch(
-    `${baseUrl}/api/appointments/${appointmentId}/reschedule`,
+    `/api/appointments/${appointmentId}/reschedule`,
     {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -87,9 +92,10 @@ export const rescheduleAppointment = async (appointmentId, appointmentDate, appo
 };
 
 export const getBookedSlots = async (doctorId, date) => {
-  const res = await fetch(
-    `${baseUrl}/api/appointments/booked-slots?doctorId=${doctorId}&date=${date}`
-  );
+  const query = new URLSearchParams({ doctorId, date }).toString();
+  const res = await fetch(`/api/appointments/booked-slots?${query}`, {
+    credentials: "include",
+  });
   if (!res.ok) throw new Error("Failed to fetch booked slots");
   return res.json();
 };

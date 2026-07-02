@@ -123,7 +123,10 @@ export default function AppointmentPage() {
 
     getPatientAppointments(session.user.id)
       .then(setAppointments)
-      .catch((err) => setError(err.message))
+      .catch((err) => {
+        console.error("Failed to fetch appointments:", err);
+        setError(err.message);
+      })
       .finally(() => setLoading(false));
   }, [session?.user?.id]);
 
@@ -162,8 +165,25 @@ export default function AppointmentPage() {
 
   if (loading)
     return <p className="text-center py-20 text-gray-500">Loading appointments...</p>;
-  if (error)
-    return <p className="text-center py-20 text-red-500">Error: {error}</p>;
+  if (error) {
+    const isAuthError = error.includes("Unauthorized");
+    return (
+      <div className="text-center py-20">
+        <p className="text-red-500 font-semibold mb-2">
+          {isAuthError ? "Session Expired" : "Error Loading Appointments"}
+        </p>
+        <p className="text-gray-500 text-sm mb-4">{error}</p>
+        {isAuthError && (
+          <a
+            href="/auth/signin"
+            className="text-blue-600 hover:underline font-medium"
+          >
+            Please sign in again
+          </a>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 max-w-4xl mx-auto">

@@ -46,7 +46,7 @@ export default function BookingForm({ doctor }) {
 
     if (!session?.user) {
       toast.error("Please login to book an appointment.");
-      router.push(`/auth/signin?redirect=/find-doctors/${doctor._id}`);
+      router.push(`/auth/signin?redirect=/auth/finddoctors/${doctor._id}`);
       return;
     }
 

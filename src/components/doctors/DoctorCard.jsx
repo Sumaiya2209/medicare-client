@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import getSafeImageSrc from "@/lib/utils/images";
 import { IconClockHour4 } from "@tabler/icons-react";
 import Link from "next/link";
 
@@ -33,7 +34,7 @@ export default function DoctorCard({ doctor, layout = "grid" }) {
       {/* IMAGE */}
       <div className="relative h-60 w-full">
         <Image
-          src={profileImage || "/placeholder-doctor.jpg"}
+          src={getSafeImageSrc(profileImage) || "/placeholder-doctor.jpg"}
           alt={name || "Doctor"}
           fill
           className="object-cover"

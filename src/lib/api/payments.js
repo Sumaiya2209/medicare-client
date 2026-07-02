@@ -1,4 +1,17 @@
-const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+const baseUrl = "";
+
+async function readErrorMessage(res, fallback) {
+  try {
+    const data = await res.json();
+    return data?.message || data?.reason || data?.error || fallback;
+  } catch {
+    try {
+      return (await res.text()) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+}
 
 export const createPaymentIntent = async (appointmentId, amount) => {
   const res = await fetch(`${baseUrl}/api/payments/create-intent`, {
@@ -8,7 +21,7 @@ export const createPaymentIntent = async (appointmentId, amount) => {
     body: JSON.stringify({ appointmentId, amount }),
   });
   if (!res.ok) {
-    throw new Error("Failed to create payment intent");
+    throw new Error(await readErrorMessage(res, "Failed to create payment intent"));
   }
   return res.json();
 };
@@ -21,16 +34,18 @@ export const confirmPayment = async (appointmentId, transactionId) => {
     body: JSON.stringify({ transactionId }),
   });
   if (!res.ok) {
-    throw new Error("Failed to confirm payment");
+    throw new Error(await readErrorMessage(res, "Failed to confirm payment"));
   }
   return res.json();
 };
 
 export const getPatientPayments = async (patientId) => {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_AUTH_URL}/api/payments/patient/${patientId}`,
+    `${baseUrl}/api/payments/patient/${patientId}`,
     { credentials: "include" }
   );
-  if (!res.ok) throw new Error("Failed to fetch payment history");
+  if (!res.ok) {
+    throw new Error(await readErrorMessage(res, "Failed to fetch payment history"));
+  }
   return res.json();
 };

@@ -116,7 +116,7 @@ export default function RegisterPage() {
       }
 
       if (form.role === "doctor" && data?.user?.id) {
-        const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+        const baseUrl = "";
         const doctorRes = await fetch(`${baseUrl}/api/doctors`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },

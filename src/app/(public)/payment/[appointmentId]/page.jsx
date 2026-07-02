@@ -16,7 +16,7 @@ export default function PaymentPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const baseUrl = process.env.NEXT_PUBLIC_AUTH_URL;
+  const baseUrl = "";
 
   useEffect(() => {
     const fetchAndCreateIntent = async () => {

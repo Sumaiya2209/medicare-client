@@ -6,6 +6,7 @@ import { useSession, signOut } from "@/lib/auth-client";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import getSafeImageSrc from "@/lib/utils/images";
 
 export function DashBoardSideBar() {
   const { data, isPending } = useSession();
@@ -22,7 +23,7 @@ export function DashBoardSideBar() {
   const user = data?.user;
   const name = user?.name || "User";
   const role = user?.role;
-  const imageUrl = user?.image || "https://via.placeholder.com/150";
+  const imageUrl = getSafeImageSrc(user?.image);
 
   const navItems = [
 
