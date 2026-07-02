@@ -37,7 +37,6 @@ export default function RootLayout({ children }) {
             {children}
           </main>
           <Footer />
-
         </ThemeProvider>
       </body>
     </html>

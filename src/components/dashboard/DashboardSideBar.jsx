@@ -1,7 +1,7 @@
 "use client";
 
 import { Bell, Envelope, Gear, House, LayoutSideContentLeft, Magnifier, Person, Stethoscope } from "@gravity-ui/icons";
-import { Button, Drawer } from "@heroui/react";
+import { Drawer } from "@heroui/react";
 import { useSession, signOut } from "@/lib/auth-client";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,13 +13,6 @@ export function DashBoardSideBar() {
   const router = useRouter();
   const pathname = usePathname();
 
-  if (isPending) {
-    return (
-      <div className="flex items-center justify-center h-screen">
-        <p className="text-gray-500">Loading...</p>
-      </div>
-    );
-  }
   const user = data?.user;
   const name = user?.name || "User";
   const role = user?.role;
@@ -146,18 +139,23 @@ export function DashBoardSideBar() {
         {navContent}
       </aside>
       <Drawer>
-        <Drawer.Trigger className="lg:hidden flex items-start justify-center m-3" type="button">
-          <LayoutSideContentLeft />
-          Sidebar
+        <Drawer.Trigger
+          className="lg:hidden fixed top-3 left-3 z-50 inline-flex items-center justify-center gap-2 rounded-xl border border-default bg-background/80 px-3 py-2 text-sm font-medium backdrop-blur hover:bg-blue-950 hover:text-white"
+          aria-label="Open navigation menu"
+        >
+          <LayoutSideContentLeft className="h-5 w-5" />
+          <span>Menu</span>
         </Drawer.Trigger>
         <Drawer.Backdrop>
-          <Drawer.Content placement="left">
+          <Drawer.Content placement="left" className="max-w-xs">
             <Drawer.Dialog>
-              <Drawer.CloseTrigger />
-              <Drawer.Header>
+              <Drawer.Header className="flex items-center justify-between">
                 <Drawer.Heading>Navigation</Drawer.Heading>
+                <Drawer.CloseTrigger className="text-zinc-400 hover:text-white" />
               </Drawer.Header>
-              <Drawer.Body>{navContent}</Drawer.Body>
+              <Drawer.Body className="overflow-y-auto">
+                {navContent}
+              </Drawer.Body>
             </Drawer.Dialog>
           </Drawer.Content>
         </Drawer.Backdrop>

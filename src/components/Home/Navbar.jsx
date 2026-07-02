@@ -89,7 +89,10 @@ export default function Navbar() {
                     </Dropdown.Item>
 
                     <Dropdown.Item id="profile">
-                      <Link href="/profile" className="pl-4 font-semibold">
+                      <Link
+                        href={user?.role === "doctor" ? "/dashboard/doctor/profile" : "/profile"}
+                        className="pl-4 font-semibold"
+                      >
                         Profile
                       </Link>
                     </Dropdown.Item>
