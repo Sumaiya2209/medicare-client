@@ -55,7 +55,7 @@ This project reflects six structured MongoDB collections (Users, Doctors, Appoin
 
 ## 🌐 Live Site
 
-🔗 [Live Site Link](#) ← your live URL here
+🔗 [Live Site Link](#) ←  https://medicare-client-woad.vercel.app
 
 ---
 
