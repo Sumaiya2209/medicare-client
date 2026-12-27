@@ -32,7 +32,7 @@ export default function DoctorCard({ doctor, layout = "grid" }) {
     <Link href={`/auth/finddoctors/${_id}`} className="border rounded-xl overflow-hidden bg-white hover:shadow-md">
 
       {/* IMAGE */}
-      <div className="relative h-60 w-full">
+      <div className="relative h-48 sm:h-56 md:h-60 lg:h-64 w-full">
         <Image
           src={getSafeImageSrc(profileImage) || "/placeholder-doctor.jpg"}
           alt={name || "Doctor"}
@@ -47,9 +47,9 @@ export default function DoctorCard({ doctor, layout = "grid" }) {
 
       {/* CONTENT */}
       <div className="p-4">
-        <h3 className="font-semibold text-lg mb-2">{name}</h3>
-        <p className="text-sm text-gray-500">{qualifications}</p>
-        <p className="text-sm text-gray-500">{hospitalName}</p>
+        <h3 className="font-semibold text-base sm:text-lg mb-2">{name}</h3>
+        <p className="text-xs sm:text-sm text-gray-500">{qualifications}</p>
+        <p className="text-xs sm:text-sm text-gray-500">{hospitalName}</p>
 
         <div className="flex justify-between items-center mt-3 pt-3 border-t">
           <span className="text-xs flex items-center gap-1 text-gray-500">

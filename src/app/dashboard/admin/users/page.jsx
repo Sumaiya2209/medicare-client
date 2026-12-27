@@ -44,11 +44,67 @@ export default function AdminUsersPage() {
     return <p className="text-center py-20 text-gray-500">Loading users...</p>;
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Manage Users</h1>
-      <p className="text-gray-500 mb-6">{users.length} total users</p>
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto">
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Manage Users</h1>
+      <p className="text-gray-500 mb-6 text-sm sm:text-base">{users.length} total users</p>
 
-      <div className="rounded-2xl border bg-white shadow-sm overflow-hidden">
+      {/* Mobile View (Card Layout) */}
+      <div className="md:hidden space-y-4">
+        {users.map((user) => (
+          <div key={user.id || user._id} className="rounded-lg border bg-white shadow-sm p-4">
+            <div className="space-y-3">
+              <div>
+                <p className="text-xs text-gray-500 font-medium">NAME</p>
+                <p className="font-medium text-gray-800">{user.name}</p>
+              </div>
+              <div>
+                <p className="text-xs text-gray-500 font-medium">EMAIL</p>
+                <p className="text-sm text-gray-500">{user.email}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <p className="text-xs text-gray-500 font-medium">ROLE</p>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium capitalize inline-block
+                    ${user.role === "admin" ? "bg-purple-100 text-purple-700"
+                    : user.role === "doctor" ? "bg-blue-100 text-blue-700"
+                    : "bg-gray-100 text-gray-700"}`}>
+                    {user.role}
+                  </span>
+                </div>
+                <div>
+                  <p className="text-xs text-gray-500 font-medium">STATUS</p>
+                  <span className={`px-2 py-1 rounded-full text-xs font-medium inline-block
+                    ${user.status === "suspended"
+                      ? "bg-red-100 text-red-700"
+                      : "bg-green-100 text-green-700"}`}>
+                    {user.status || "active"}
+                  </span>
+                </div>
+              </div>
+              <div className="flex gap-2 pt-2">
+                <button
+                  onClick={() => handleStatusToggle(user.id || user._id, user.status)}
+                  className={`flex-1 px-3 py-2 rounded-lg text-xs font-medium
+                    ${user.status === "suspended"
+                      ? "bg-green-100 text-green-700 hover:bg-green-200"
+                      : "bg-yellow-100 text-yellow-700 hover:bg-yellow-200"}`}
+                >
+                  {user.status === "suspended" ? "Activate" : "Suspend"}
+                </button>
+                <button
+                  onClick={() => handleDelete(user.id || user._id)}
+                  className="flex-1 px-3 py-2 rounded-lg text-xs font-medium bg-red-100 text-red-700 hover:bg-red-200"
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop View (Table) */}
+      <div className="hidden md:block rounded-2xl border bg-white shadow-sm overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b">
             <tr>

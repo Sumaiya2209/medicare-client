@@ -48,27 +48,27 @@ export default function DoctorOverviewPage() {
     return <p className="text-center py-20 text-gray-500">Loading...</p>;
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Doctor Dashboard</h1>
+    <div className="p-4 sm:p-6">
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Doctor Dashboard</h1>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
         {stats.map((stat) => (
           <div
             key={stat.title}
-            className="rounded-2xl border bg-white p-5 shadow-sm text-center"
+            className="rounded-2xl border bg-white p-4 sm:p-5 shadow-sm text-center"
           >
-            <p className="text-sm text-gray-500">{stat.title}</p>
-            <p className="text-3xl font-bold text-gray-800 mt-1">{stat.value}</p>
+            <p className="text-xs sm:text-sm text-gray-500">{stat.title}</p>
+            <p className="text-2xl sm:text-3xl font-bold text-gray-800 mt-1">{stat.value}</p>
           </div>
         ))}
       </div>
 
       {/* Today's appointments */}
-      <div className="rounded-2xl border bg-white p-6">
-        <h2 className="text-lg font-semibold mb-4">
+      <div className="rounded-2xl border bg-white p-4 sm:p-6">
+        <h2 className="text-base sm:text-lg font-semibold mb-4">
           Today's Appointments
-          <span className="ml-2 text-sm font-normal text-gray-400">({today})</span>
+          <span className="ml-2 text-xs sm:text-sm font-normal text-gray-400">({today})</span>
         </h2>
 
         {todayAppointments.length === 0 ? (

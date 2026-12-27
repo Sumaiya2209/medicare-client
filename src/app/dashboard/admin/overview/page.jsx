@@ -41,18 +41,18 @@ export default function AdminOverviewPage() {
   }));
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 mb-6">Admin Dashboard</h1>
+    <div className="p-4 sm:p-6 max-w-7xl mx-auto">
+      <h1 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6">Admin Dashboard</h1>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
         {stats.map((stat) => (
           <div
             key={stat.title}
-            className="rounded-2xl border bg-white p-5 shadow-sm text-center"
+            className="rounded-2xl border bg-white p-4 sm:p-5 shadow-sm text-center"
           >
-            <p className="text-sm text-gray-500">{stat.title}</p>
-            <p className={`text-3xl font-bold mt-1 ${stat.color}`}>
+            <p className="text-xs sm:text-sm text-gray-500">{stat.title}</p>
+            <p className={`text-2xl sm:text-3xl font-bold mt-1 ${stat.color}`}>
               {stat.value}
             </p>
           </div>
@@ -60,10 +60,10 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {/* Monthly Appointments Bar Chart */}
-        <div className="rounded-2xl border bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold mb-4">Monthly Appointments</h2>
+        <div className="rounded-2xl border bg-white p-4 sm:p-6 shadow-sm">
+          <h2 className="text-base sm:text-lg font-semibold mb-4">Monthly Appointments</h2>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={monthlyChartData}>
               <CartesianGrid strokeDasharray="3 3" />

@@ -46,7 +46,7 @@ export default function PlatformStats() {
   ];
 
   return (
-    <section className="bg-blue-950 max-w-7xl mx-auto rounded-3xl p-10 my-20 py-16">
+    <section className="bg-blue-950 max-w-7xl mx-auto rounded-3xl px-4 sm:px-6 lg:px-10 py-12 sm:py-16 md:py-20 lg:py-24 my-8 md:my-16 lg:my-20">
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -62,7 +62,7 @@ export default function PlatformStats() {
           Our platform stats speak for themselves
         </p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           {statItems.map((item, index) => (
             <motion.div
               key={item.label}

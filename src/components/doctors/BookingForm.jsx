@@ -79,9 +79,9 @@ export default function BookingForm({ doctor }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border rounded-xl p-6 space-y-4 bg-white"
+      className="border rounded-xl p-4 sm:p-6 space-y-3 sm:space-y-4 bg-white"
     >
-      <h2 className="text-xl font-semibold">Book Appointment</h2>
+      <h2 className="text-lg sm:text-xl font-semibold">Book Appointment</h2>
 
       {/* Date */}
       <div>
@@ -122,7 +122,7 @@ export default function BookingForm({ doctor }) {
           </p>
         ) : (
           /* Slot buttons */
-          <div className="grid grid-cols-3 gap-2 mt-2">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-2">
             {slots.map((slot) => {
               const isBooked = bookedSlots.includes(slot);
               const isSelected = form.appointmentTime === slot;
@@ -136,7 +136,7 @@ export default function BookingForm({ doctor }) {
                     !isBooked &&
                     setForm((prev) => ({ ...prev, appointmentTime: slot }))
                   }
-                  className={`py-2 px-3 rounded-lg text-sm font-medium transition-all border
+                  className={`py-1 sm:py-2 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-medium transition-all border
                     ${isBooked
                       ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed line-through"
                       : isSelected
@@ -175,6 +175,6 @@ export default function BookingForm({ doctor }) {
       >
         {loading ? "Booking..." : "Confirm Appointment"}
       </button>
-    </form>
-  );
-}
+      </form>
+    );
+  }

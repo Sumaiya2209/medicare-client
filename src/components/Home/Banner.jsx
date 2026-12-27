@@ -9,7 +9,7 @@ import { Calendar, HeartPulse } from "@gravity-ui/icons";
 import BannerImage from "@/images/medical-healthcare-banner.jpg"; 
 export default function HeroBanner() {
   return (
-    <section className="relative overflow-hidden max-w-7xl mx-auto my-10 rounded-lg">
+    <section className="relative overflow-hidden max-w-7xl mx-auto my-4 md:my-8 lg:my-12 rounded-lg">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
@@ -21,7 +21,7 @@ export default function HeroBanner() {
  
       {/* Content */}
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex mb-10 items-center justify-center text-start mt-25 ml-8">
+        <div className="flex py-10 md:py-16 lg:py-24 items-center justify-center text-start ml-8">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ export default function HeroBanner() {
             className="max-w-3xl"
           >
             {/* Badge */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-gray-200 px-4 py-2 backdrop-blur-md">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-gray-200 px-4 py-2 backdrop-blur-md dark:bg-slate-800/90">
               <Icon data={HeartPulse} size={16} />
               <span className="text-sm font-medium text-gray-800">
                 Trusted Healthcare Platform
@@ -37,15 +37,15 @@ export default function HeroBanner() {
             </div>
 
             {/* Heading */}
-            <h1 className="text-4xl font-extrabold leading-tight text-gray-800 md:text-6xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-gray-800">
               MediCare Connect
             </h1>
 
-            <h2 className="mt-4 text-2xl font-semibold text-gray-600 md:text-3xl">
+            <h2 className="mt-4 text-lg sm:text-2xl md:text-2xl lg:text-3xl font-semibold text-gray-600">
               Hospital Appointment & Healthcare Management System
             </h2>
 
-            <p className="mt-6 max-w-2xl text-sm leading-8 text-slate-400">
+            <p className="mt-6 max-w-2xl text-xs sm:text-sm md:text-base leading-6 sm:leading-7 md:leading-8 text-slate-400">
               Book appointments with trusted doctors, manage medical records,
               track treatments, and access healthcare services from one
               centralized platform.

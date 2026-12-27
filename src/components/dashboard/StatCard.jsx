@@ -10,9 +10,9 @@ export default function StatCard({
     <div
       className="
       text-center
-      mt-10
+      mt-6 sm:mt-8 md:mt-10
         rounded-2xl
-        p-5
+        p-3 sm:p-4 md:p-5
         shadow-lg
         border
         transition-all
@@ -22,11 +22,11 @@ export default function StatCard({
     >
       <div className="flex h-30 items-center justify-center">
         <div>
-          <p className="text-sm text-gray-800 font-medium">
+          <p className="text-xs sm:text-sm text-gray-800 font-medium">
             {title}
           </p>
 
-          <h3 className="mt-2 text-3xl font-bold text-gray-800">
+          <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-800">
             {value}
             {suffix}
           </h3>

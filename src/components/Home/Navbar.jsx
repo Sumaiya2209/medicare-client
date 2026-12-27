@@ -90,7 +90,11 @@ export default function Navbar() {
 
                     <Dropdown.Item id="profile">
                       <Link
-                        href={user?.role === "doctor" ? "/dashboard/doctor/profile" : "/profile"}
+                        href={
+                          user?.role === "doctor"
+                            ? "/dashboard/doctor/profile"
+                            : "/dashboard/profile"
+                        }
                         className="pl-4 font-semibold"
                       >
                         Profile
@@ -123,7 +127,7 @@ export default function Navbar() {
 
                 <Link href="/auth/signup">
                   <button
-                    style={{ backgroundColor: "white", color: "#1e3a8a" }}
+                    style={{ backgroundColor: "white", color: "#1e3a8a", cursor: "pointer" }}
                     className="font-semibold text-md px-4 py-2 rounded-full transition-all duration-105 hover:scale-110 hover:bg-gray-100"
                   >
                     Sign Up
@@ -205,7 +209,7 @@ export default function Navbar() {
                   </Link>
 
                   <Link href="/auth/signup">
-                    <Button className={`font-bold transition-all duration-300 hover:scale-110 bg-white text-blue-950 hover:bg-gray-100`}>
+                    <Button className={`font-bold transition-all duration-300 hover:scale-110 bg-white text-blue-950 hover:bg-gray-100 cursor-pointer`}>
                       Sign Up
                     </Button>
                   </Link>

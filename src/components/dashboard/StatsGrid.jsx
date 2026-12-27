@@ -9,7 +9,7 @@ export default function StatsGrid({ stats }) {
 
   return (
     <div
-      className={`grid grid-cols-1 sm:grid-cols-2 gap-4  mx-10 ${
+      className={`grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mx-2 sm:mx-4 md:mx-6 lg:mx-10 ${
     role === "doctor"
       ? "lg:grid-cols-3"
       : "lg:grid-cols-4"

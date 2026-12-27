@@ -17,13 +17,13 @@
   }
 
   .dark {
-    --bg-primary: 3 7 18;
-    --bg-secondary: 17 24 39;
-    --bg-card: 31 41 55;
-    --text-primary: 243 244 246;
-    --text-secondary: 156 163 175;
-    --border-color: 55 65 81;
-    --input-bg: 31 41 55;
+    --bg-primary: 15 23 42;
+    --bg-secondary: 30 41 59;
+    --bg-card: 30 41 59;
+    --text-primary: 241 245 249;
+    --text-secondary: 203 213 225;
+    --border-color: 51 65 85;
+    --input-bg: 15 23 42;
   }
 
   body {
@@ -61,6 +61,11 @@
     color: rgb(var(--text-primary)) !important;
   }
 
+  .dark .text-gray-700,
+  .dark .text-gray-600 {
+    color: rgb(var(--text-secondary)) !important;
+  }
+
   /* All secondary texts */
   .text-gray-500 {
     color: rgb(var(--text-secondary)) !important;
@@ -71,6 +76,10 @@
   }
 
   /* All borders */
+  .border-gray-100 {
+    border-color: rgb(var(--border-color)) !important;
+  }
+
   .border-gray-200 {
     border-color: rgb(var(--border-color)) !important;
   }

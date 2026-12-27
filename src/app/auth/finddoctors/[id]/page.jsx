@@ -25,10 +25,10 @@ export default function DoctorDetailsPage() {
   if (!doctor) return null;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-10 grid md:grid-cols-2 gap-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10 grid md:grid-cols-2 gap-6 sm:gap-8 md:gap-10">
       {/* Doctor Info */}
       <div>
-        <div className="relative h-72 w-full rounded-xl overflow-hidden">
+        <div className="relative h-48 sm:h-56 md:h-64 lg:h-72 w-full rounded-xl overflow-hidden">
           <Image
             src={getSafeImageSrc(doctor.profileImage) || "/placeholder-doctor.jpg"}
             alt={doctor.doctorName}
@@ -36,10 +36,10 @@ export default function DoctorDetailsPage() {
             className="object-cover"
           />
         </div>
-        <h1 className="text-2xl font-bold mt-4">{doctor.doctorName}</h1>
-        <p className="text-gray-500">{doctor.qualifications}</p>
-        <p className="text-gray-500">{doctor.hospitalName}</p>
-        <div className="flex gap-4 mt-3 text-sm">
+        <h1 className="text-xl sm:text-2xl md:text-3xl font-bold mt-4">{doctor.doctorName}</h1>
+        <p className="text-xs sm:text-sm text-gray-500">{doctor.qualifications}</p>
+        <p className="text-xs sm:text-sm text-gray-500">{doctor.hospitalName}</p>
+        <div className="flex gap-2 sm:gap-3 md:gap-4 mt-3 text-xs sm:text-sm flex-wrap">
           <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">
             {doctor.specialization}
           </span>
@@ -59,7 +59,7 @@ export default function DoctorDetailsPage() {
         Doctor Not Verified Yet
       </h3>
       <p className="text-sm text-yellow-600 dark:text-yellow-500 mt-2">
-        This doctor's profile is currently under review. 
+        This doctor&apos;s profile is currently under review.
         Please check back later or choose another doctor.
       </p>
     </div>

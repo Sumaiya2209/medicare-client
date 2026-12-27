@@ -22,7 +22,7 @@ const SORT_OPTIONS = [
 
 export default function DoctorFilters({ filters, setFilters, layout, setLayout }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
+    <div className="rounded-2xl border border-gray-200 bg-white p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
       <div>
         <label className="text-xs font-medium text-gray-500">SEARCH DOCTOR NAME</label>
         <div className="relative mt-1">

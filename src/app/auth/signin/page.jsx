@@ -13,7 +13,15 @@ import {
 } from "@heroui/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ShieldCheck, Stethoscope, UserRound } from "lucide-react";
 import { authClient, useSession } from "@/lib/auth-client";
+import { demoAccounts } from "@/lib/demo-accounts";
+
+const demoRoleIcons = {
+  patient: UserRound,
+  doctor: Stethoscope,
+  admin: ShieldCheck,
+};
 
 export default function LoginPage() {
   const [form, setForm] = useState({
@@ -28,6 +36,69 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [fieldErrors, setFieldErrors] = useState({});
   const [formStatus, setFormStatus] = useState(null);
+
+  const redirectByRole = (role) => {
+    if (role === "patient") {
+      router.push("/dashboard/patient");
+    } else if (role === "doctor") {
+      router.push("/dashboard/doctor");
+    } else {
+      router.push("/dashboard/admin");
+    }
+
+    router.refresh();
+  };
+
+  const handleDemoSignIn = async (account) => {
+    setForm((prev) => ({
+      ...prev,
+      email: account.email,
+      password: account.password,
+    }));
+    setFormStatus(null);
+    setIsLoading(true);
+
+    try {
+      const setupResponse = await fetch("/api/dev/demo-accounts", {
+        method: "POST",
+      });
+      const setupResult = await setupResponse.json();
+
+      if (!setupResponse.ok) {
+        throw new Error(setupResult.message || "Could not set up demo accounts.");
+      }
+
+      const { data, error } = await authClient.signIn.email({
+        email: account.email,
+        password: account.password,
+        rememberMe: false,
+      });
+
+      if (error) {
+        setFormStatus({
+          type: "error",
+          message: error.message || "Demo sign-in failed.",
+        });
+        return;
+      }
+
+      setFormStatus({
+        type: "success",
+        message: "Signed in! Redirecting...",
+      });
+
+      setTimeout(() => redirectByRole(data?.user?.role), 500);
+    } catch (error) {
+      console.error("Demo sign-in error:", error);
+      setFormStatus({
+        type: "error",
+        message: error.message || "Could not sign in with the demo account.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // ── Validation ──────────────────────────────────────────────────────────
   const validate = () => {
     const errors = {};
@@ -100,15 +171,7 @@ export default function LoginPage() {
         });
 
         setTimeout(() => {
-          if (data?.user?.role === "patient") {
-            router.push("/dashboard/patient");
-          } else if (data?.user?.role === "doctor") {
-            router.push("/dashboard/doctor");
-          } else {
-            router.push("/dashboard/admin");
-          }
-
-          router.refresh();
+          redirectByRole(data?.user?.role);
         }, 1000);
       }
     } catch (error) {
@@ -170,6 +233,46 @@ export default function LoginPage() {
               <Input placeholder="Enter password" />
               <FieldError>{fieldErrors.password}</FieldError>
             </TextField>
+
+            {process.env.NODE_ENV === "development" && (
+              <div className="rounded-2xl border border-default-200 bg-gray-50 p-4">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h2 className="text-xs font-bold tracking-wide text-emerald-600 dark:text-emerald-400">
+                    QUICK DEMO ACCESS
+                  </h2>
+                  <span className="text-xs text-gray-500">
+                    Choose a role to sign in
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  {demoAccounts.map((account) => {
+                    const RoleIcon = demoRoleIcons[account.role];
+                    return (
+                      <Button
+                        key={account.role}
+                        type="button"
+                        variant="secondary"
+                        className="h-auto min-h-12 w-full justify-start rounded-xl border border-gray-200 bg-white p-1 text-left transition hover:border-emerald-500 hover:bg-gray-50 dark:!border-slate-700 dark:!bg-slate-800"
+                        aria-label={`Sign in as ${account.label}`}
+                        isPending={isLoading}
+                        onPress={() => handleDemoSignIn(account)}
+                      >
+                        <div className="flex min-w-0 items-start gap-1.5">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-600 dark:bg-slate-700 dark:text-slate-200">
+                            <RoleIcon size={18} aria-hidden="true" />
+                          </span>
+                          <span className="min-w-0 text-left">
+                            <span className="block font-semibold text-gray-900">
+                              {account.label}
+                            </span>
+                          </span>
+                        </div>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </Card.Content>
 
           <Card.Footer className="p-0 mt-2 flex flex-col gap-4">

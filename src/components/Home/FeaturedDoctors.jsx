@@ -69,7 +69,7 @@ export default function FeaturedDoctors() {
                   href={`/auth/finddoctors/${doctor._id}`}
                   className="block overflow-hidden rounded-2xl border border-gray-200 bg-white hover:shadow-lg transition-shadow"
                 >
-                  <div className="relative h-65 lg:h-44 w-full">
+                  <div className="relative h-48 sm:h-56 md:h-64 lg:h-44 w-full">
                     <Image
                       src={getSafeImageSrc(doctor.profileImage) || "/placeholder-doctor.jpg"}
                       alt={doctor.doctorName}

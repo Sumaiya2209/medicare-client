@@ -31,7 +31,7 @@ const tips = [
 export default function MedicalTips() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
-      <div className="relative overflow-hidden py-10 rounded-[32px] min-h-[600px]">
+      <div className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-24 rounded-[32px] min-h-[400px] sm:min-h-[500px] md:min-h-[600px]">
         {/* Background Image */}
         <Image
           src={TipsBg}
@@ -42,22 +42,22 @@ export default function MedicalTips() {
         />
 
         {/* Light Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-white/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-white/80 dark:from-slate-950/15 dark:via-slate-950/55 dark:to-slate-950/90" />
 
         {/* Content */}
-        <div className="relative z-10 flex items-center justify-end min-h-[600px] px-6 md:px-12 lg:px-16">
+        <div className="relative z-10 flex items-center justify-end min-h-[400px] sm:min-h-[500px] md:min-h-[600px] px-4 sm:px-6 md:px-12 lg:px-16">
           <div className="w-full max-w-xl">
             {/* Heading */}
             <div className="mb-8 text-left">
-              <span className="inline-flex items-center rounded-full bg-gray-200 px-3 py-1.5 text-xs font-semibold text-cyan-700">
+              <span className="inline-flex items-center rounded-full bg-gray-200 px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:bg-cyan-950 dark:text-cyan-200">
                 HEALTHCARE GUIDE
               </span>
 
-              <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
+              <h2 className="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
                 Daily Medical Tips
               </h2>
 
-              <p className="mt-2 text-base leading-7 text-slate-700">
+              <p className="mt-2 text-base leading-7 text-slate-700 dark:text-slate-200">
                 Small healthy habits can make a big difference in your overall
                 well-being.
               </p>
@@ -82,6 +82,8 @@ export default function MedicalTips() {
                     hover:-translate-y-1
                     hover:bg-white/95
                     hover:shadow-xl
+                    dark:bg-slate-900/90
+                    dark:hover:bg-slate-900
                   "
                 >
                   <div className="flex gap-3">
@@ -112,11 +114,11 @@ export default function MedicalTips() {
 
                     {/* Text */}
                     <div>
-                      <h3 className="text-base font-semibold text-slate-900">
+                      <h3 className="text-base font-semibold text-slate-900 dark:text-slate-50">
                         {tip.title}
                       </h3>
 
-                      <p className="mt-1 text-sm leading-6 text-slate-600">
+                      <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
                         {tip.description}
                       </p>
                     </div>

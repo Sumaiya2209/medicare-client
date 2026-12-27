@@ -88,6 +88,8 @@ export default function MedicalSpecializations() {
     transition-all
     duration-500
     hover:-translate-y-3
+    dark:!border-slate-700
+    dark:!bg-slate-800/95
   "
             >
               <Card.Header>
@@ -110,17 +112,17 @@ export default function MedicalSpecializations() {
               </Card.Header>
 
               <Card.Content>
-                <Card.Title className="text-xl font-bold">
+                <Card.Title className="text-xl font-bold text-slate-900 dark:!text-slate-50">
                   {item.title}
                 </Card.Title>
 
-                <Card.Description className=" text-base leading-relaxed text-default-500">
+                <Card.Description className="text-base leading-relaxed text-slate-600 dark:!text-slate-300">
                   {item.description}
                 </Card.Description>
               </Card.Content>
 
               <Card.Footer className="flex justify-between items-center">
-                <span className="text-sm text-cyan-600 font-medium ">
+                <span className="text-sm text-cyan-600 font-medium dark:text-cyan-300">
                   Expert Care
                 </span>
 
@@ -130,7 +132,7 @@ export default function MedicalSpecializations() {
                   color="primary"
                   variant="flat"
                   radius="full"
-                  className="font-semibold border-2 border-blue-600 transition-all duration-300 hover:scale-105"
+                  className="font-semibold border-2 border-blue-600 transition-all duration-300 hover:scale-105 dark:!border-cyan-400 dark:!bg-blue-950 dark:!text-cyan-100 dark:hover:!bg-blue-900"
                 >
                   View Doctors
                 </Button>

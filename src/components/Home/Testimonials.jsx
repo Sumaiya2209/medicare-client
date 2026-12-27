@@ -49,7 +49,7 @@ export default function Testimonials() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[...Array(3)].map((_, i) => (
-              <div key={i} className="h-40 rounded-2xl bg-gray-200 animate-pulse" />
+              <div key={i} className="h-40 rounded-2xl bg-gray-200 animate-pulse dark:bg-gray-700" />
             ))}
           </div>
         ) : (

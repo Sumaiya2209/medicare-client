@@ -51,11 +51,11 @@ function FindDoctorsContent() {
   const paginatedDoctors = doctors;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold text-gray-900">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 md:py-10">
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">
         Our Clinicians Catalogue
       </h1>
-      <p className="text-gray-500 mt-1">
+      <p className="text-sm sm:text-base text-gray-500 mt-1">
         Find professional guidance, sort by experience, highest rating, or
         browse by medical specialties.
       </p>
